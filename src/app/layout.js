@@ -1,123 +1,83 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import AppNavbar from "@/components/Navbar";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import { profile } from "@/data/profile";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "Md Ahad Shikder — Sustainable Solutions Engineering student at LAB University of Applied Sciences, entrepreneur and community leader based in Helsinki, Finland.";
 
 export const metadata = {
-  // ── Basic ──────────────────────────────────────────────────────────
   title: {
-    default: "আহাদ শিকদার | ঝালকাঠি-১ আসনের জনপ্রতিনিধি",
-    template: "%s | আহাদ শিকদার",
+    default: `${profile.name} — Sustainability, Entrepreneurship & Community`,
+    template: `%s | ${profile.name}`,
   },
-  description:
-    "মোঃ আহাদ শিকদার — ঝালকাঠি-১ (রাজাপুর–কাঁঠালিয়া) আসনের জনপ্রতিনিধি। জাতীয় নাগরিক পার্টি (NCP)-এর নেতৃত্বে উন্নয়ন, শিক্ষা ও মানবিক সেবায় নিবেদিত। জুলাই গণঅভ্যুত্থান ২০২৪-পরবর্তী নতুন বাংলাদেশ গড়ার অঙ্গীকারে কাজ করে যাচ্ছেন।",
+  description,
   keywords: [
-    // ── ব্যক্তি ──
-    "আহাদ শিকদার",
+    "Md Ahad Shikder",
     "Ahad Shikder",
-    "মোঃ আহাদ শিকদার",
-
-    // ── আসন ও এলাকা ──
-    "ঝালকাঠি-১",
-    "রাজাপুর",
-    "কাঁঠালিয়া",
-    "ঝালকাঠি",
-
-    // ── দল ──
-    "জাতীয় নাগরিক পার্টি",
-    "এনসিপি",
-    "NCP",
-    "National Citizen Party",
-    "NCP Bangladesh",
-
-    // ── সাম্প্রতিক ঘটনা ও ট্রেন্ডিং কীওয়ার্ড ──
-    "জুলাই গণঅভ্যুত্থান",
-    "জুলাই আন্দোলন ২০২৪",
-    "বৈষম্যবিরোধী ছাত্র আন্দোলন",
-    "ত্রয়োদশ জাতীয় সংসদ নির্বাচন",
-    "বাংলাদেশ নির্বাচন ২০২৬",
-    "Bangladesh Election 2026",
-    "নতুন বাংলাদেশ",
-    "১১ দলীয় জোট",
-    "নাহিদ ইসলাম",
-    "হাসনাত আবদুল্লাহ",
-    "সারজিস আলম",
-
-    // ── বিষয় ──
-    "জনপ্রতিনিধি",
-    "বাংলাদেশ রাজনীতি",
-    "তরুণ নেতৃত্ব",
-    "স্থানীয় উন্নয়ন",
-    "রাজনৈতিক সংস্কার",
+    "Sustainable Solutions Engineering",
+    "LAB University of Applied Sciences",
+    "Circular economy",
+    "Sustainability",
+    "Project coordination",
+    "MAS Palvelut",
+    "City Bluster ry",
+    "Helsinki",
+    "Finland",
   ],
-  authors: [{ name: "মোঃ আহাদ শিকদার", url: "https://ahadshikder.com" }],
-  creator: "মোঃ আহাদ শিকদার",
-  publisher: "মোঃ আহাদ শিকদার",
-
-  // ── Canonical & Robots ────────────────────────────────────────────
-  metadataBase: new URL("https://ahadshikder.com"),
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-
-  // ── Open Graph (Facebook / WhatsApp) ──────────────────────────────
+  authors: [{ name: profile.name, url: profile.website }],
+  creator: profile.name,
+  metadataBase: new URL(profile.website),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    type: "website",
-    locale: "bn_BD",
-    url: "https://ahadshikder.com",
-    siteName: "আহাদ শিকদার",
-    title: "আহাদ শিকদার | ঝালকাঠি-১ | NCP জনপ্রতিনিধি",
-    description:
-      "মোঃ আহাদ শিকদার — ঝালকাঠি-১ (রাজাপুর–কাঁঠালিয়া) আসনের জনপ্রতিনিধি। জাতীয় নাগরিক পার্টি (NCP)-এর নেতৃত্বে উন্নয়ন, শিক্ষা ও মানবিক সেবায় নিবেদিত।",
-    images: [
-      {
-        url: "https://i.postimg.cc/J0CvJnFz/ja-ta-ya-na-gara-ka-pa-ra-ta-ra-la-ga.jpg",
-        width: 1200,
-        height: 630,
-        alt: "আহাদ শিকদার — ঝালকাঠি-১ আসনের জনপ্রতিনিধি",
-      },
-    ],
+    type: "profile",
+    locale: "en_US",
+    url: profile.website,
+    siteName: profile.name,
+    title: `${profile.name} — Sustainability, Entrepreneurship & Community`,
+    description,
+    images: [{ url: profile.photo, alt: profile.name }],
   },
-
-  // ── Twitter / X Card ──────────────────────────────────────────────
   twitter: {
     card: "summary_large_image",
-    title: "আহাদ শিকদার | ঝালকাঠি-১ | NCP জনপ্রতিনিধি",
-    description:
-      "মোঃ আহাদ শিকদার — ঝালকাঠি-১ (রাজাপুর–কাঁঠালিয়া) আসনের জনপ্রতিনিধি। উন্নয়ন, শিক্ষা ও মানবিক সেবায় নিবেদিত। NCP — জাতীয় নাগরিক পার্টি।",
-    images: [
-      "https://i.postimg.cc/J0CvJnFz/ja-ta-ya-na-gara-ka-pa-ra-ta-ra-la-ga.jpg",
-    ],
+    title: profile.name,
+    description,
+    images: [profile.photo],
   },
+};
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.website,
+  image: profile.photo,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "LAB University of Applied Sciences" },
+  address: { "@type": "PostalAddress", addressLocality: "Helsinki", addressCountry: "FI" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="bn">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <AppNavbar />
+    <html lang="en">
+      <body className={`${jakarta.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
+        <SmoothScroll />
+        <Navbar />
         {children}
         <Footer />
       </body>
